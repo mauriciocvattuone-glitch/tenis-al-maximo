@@ -17,13 +17,13 @@ window.TENNIS_CONFIG = {
     "policyUrl": ""
   },
   "assets": {
-    "guide": "assets/guia.jpg",
-    "bonus1": "assets/bono-1.jpg",
-    "bonus2": "assets/bono-2.jpg",
-    "bonus3": "assets/bono-3.jpg",
-    "before": "assets/antes-usuario.jpg",
-    "after": "assets/despues-usuario.jpg",
-    "closing": "assets/cierre-plan.jpg"
+    "guide": "assets/guia.webp",
+    "bonus1": "assets/bono-1.webp",
+    "bonus2": "assets/bono-2.webp",
+    "bonus3": "assets/bono-3.webp",
+    "before": "assets/antes-usuario.webp",
+    "after": "assets/despues-usuario.webp",
+    "closing": "assets/cierre-plan.webp"
   },
   "heroPoster": "assets/guia-video-poster.jpg",
   "loopVideos": [
@@ -50,25 +50,25 @@ window.TENNIS_CONFIG = {
   ],
   "mockups": [
     {
-      "image": "assets/mockup-portada.jpg",
+      "image": "assets/mockup-portada.webp",
       "title": "Decide con más información",
       "body": "Antes de golpear, aprende a leer tu posición, la pelota, el rival, el marcador y las opciones disponibles.",
       "alt": "Mockup de la portada de la guía de tenis sobre una mesa"
     },
     {
-      "image": "assets/mockup-tablet.jpg",
+      "image": "assets/mockup-tablet.webp",
       "title": "Lee tu situación",
       "body": "Tu posición y el tiempo disponible cambian el objetivo del golpe. La misma pelota no siempre pide la misma respuesta.",
       "alt": "Mockup de una persona leyendo en tablet las seis variables antes de golpear"
     },
     {
-      "image": "assets/mockup-principios.jpg",
+      "image": "assets/mockup-principios.webp",
       "title": "Reconoce cuándo atacar",
       "body": "Identifica la pelota favorable, crea espacio y presiona sin convertir cada oportunidad en un golpe de alto riesgo.",
       "alt": "Mockup de páginas abiertas sobre los principios tácticos y la consistencia"
     },
     {
-      "image": "assets/mockup-ataque.jpg",
+      "image": "assets/mockup-ataque.webp",
       "title": "Construye antes de cerrar",
       "body": "Usa el cruzado para desplazar, reconoce la pelota favorable y ataca cuando aparece el espacio.",
       "alt": "Mockup de una persona repasando y anotando la sección de ataque"
