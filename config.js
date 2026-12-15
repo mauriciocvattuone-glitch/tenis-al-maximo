@@ -29,22 +29,22 @@ window.TENNIS_CONFIG = {
   "loopVideos": [
     {
       "src": "assets/video/loop-1.mp4",
-      "poster": "",
+      "poster": "assets/video/loop-1-poster.jpg",
       "aspectRatio": "9 / 16"
     },
     {
       "src": "assets/video/loop-2.mp4",
-      "poster": "",
+      "poster": "assets/video/loop-2-poster.jpg",
       "aspectRatio": "9 / 16"
     },
     {
       "src": "assets/video/loop-3.mp4",
-      "poster": "",
+      "poster": "assets/video/loop-3-poster.jpg",
       "aspectRatio": "9 / 16"
     },
     {
       "src": "assets/video/loop-4.mp4",
-      "poster": "",
+      "poster": "assets/video/loop-4-poster.jpg",
       "aspectRatio": "9 / 16"
     }
   ],
