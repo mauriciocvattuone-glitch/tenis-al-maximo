@@ -59,6 +59,16 @@
     warmFirstLoop.observe($('#loops'));
   }
   $$('.loop-video').forEach(observeVideo);
+  // Once the first short clip plays, buffer the other three in parallel.
+  // They remain paused until the existing visibility observer starts them.
+  firstLoop?.addEventListener('playing', () => {
+    if (navigator.connection?.saveData) return;
+    $$('.loop-video').slice(1).forEach(video => {
+      if (video.hasAttribute('src') || !video.dataset.src) return;
+      video.preload = 'auto';
+      video.src = video.dataset.src;
+    });
+  }, {once: true});
   const loops = $('#loops');
   const loopPrev = $('#loop-prev');
   const loopNext = $('#loop-next');
