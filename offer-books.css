@@ -35,7 +35,7 @@
   display: block;
   position: relative;
   transform-style: preserve-3d;
-  transform: rotateZ(var(--tilt)) rotateX(3deg) rotateY(var(--turn));
+  transform: rotateZ(var(--tilt)) rotateX(var(--pitch, 3deg)) rotateY(var(--turn));
 }
 .bundle-book__face {
   display: block;
@@ -100,8 +100,9 @@
 .bundle-book--guide {
   --cover-width: 47%;
   --cover-max: 242px;
-  --turn: -15deg;
-  --tilt: -4deg;
+  --turn: -10deg;
+  --pitch: 15deg;
+  --tilt: -2deg;
   left: 50%; margin-left: max(-23.5%, -121px); top: 8%; z-index: 4;
 }
 .bundle-book--one {
@@ -114,7 +115,7 @@
 }
 .bundle-book--three {
   --turn: -15deg; --tilt: 7deg; --drift: 7.8s; --phase: -4.2s;
-  right: 0; bottom: 6%; z-index: 5;
+  right: 12%; bottom: 6%; z-index: 2;
 }
 @keyframes bundle-book-float {
   0%, 100% {transform: translateY(0)}
@@ -129,7 +130,7 @@
   .bundle-stage.bundle-stage--books {height: clamp(238px, 79vw, 325px)}
   .bundle-book {--lift: -5px}
   .bundle-book--guide {top: 7%}
-  .bundle-book--three {bottom: 10%}
+  .bundle-book--three {right: 4%; bottom: 10%}
 }
 @media (prefers-reduced-motion: reduce) {
   .bundle-book, .bundle-book__face::after {animation:none}
