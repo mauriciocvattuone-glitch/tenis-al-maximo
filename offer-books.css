@@ -19,7 +19,7 @@
   z-index: -1;
 }
 .bundle-book {
-  --depth: clamp(10px, 3.1vw, 20px);
+  --depth: clamp(7px, 1.9vw, 13px);
   --turn: 26deg;
   --tilt: 0deg;
   --lift: -8px;
@@ -35,7 +35,7 @@
   display: block;
   position: relative;
   transform-style: preserve-3d;
-  transform: rotateZ(var(--tilt)) rotateX(7deg) rotateY(var(--turn));
+  transform: rotateZ(var(--tilt)) rotateX(3deg) rotateY(var(--turn));
 }
 .bundle-book__face {
   display: block;
@@ -51,7 +51,6 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: var(--cover-ratio, 2 / 3);
   object-fit: contain;
   border: 0;
   border-radius: 0;
@@ -100,22 +99,21 @@
 }
 .bundle-book--guide {
   --cover-width: 47%;
-  --cover-max: 275px;
-  --cover-ratio: 993 / 1584;
-  --turn: -29deg;
-  --tilt: -5deg;
-  left: 27%; top: 5%; z-index: 4;
+  --cover-max: 242px;
+  --turn: -15deg;
+  --tilt: -4deg;
+  left: 50%; margin-left: max(-23.5%, -121px); top: 8%; z-index: 4;
 }
 .bundle-book--one {
-  --turn: -31deg; --tilt: -13deg; --drift: 7.3s; --phase: -1.8s;
+  --turn: -17deg; --tilt: -9deg; --drift: 7.3s; --phase: -1.8s;
   left: 2%; top: 32%; z-index: 2;
 }
 .bundle-book--two {
-  --turn: 28deg; --tilt: 12deg; --drift: 7s; --phase: -3.1s;
+  --turn: 15deg; --tilt: 8deg; --drift: 7s; --phase: -3.1s;
   right: 2%; top: 6%; z-index: 1;
 }
 .bundle-book--three {
-  --turn: -25deg; --tilt: 10deg; --drift: 7.8s; --phase: -4.2s;
+  --turn: -15deg; --tilt: 7deg; --drift: 7.8s; --phase: -4.2s;
   right: 0; bottom: 6%; z-index: 5;
 }
 @keyframes bundle-book-float {
@@ -130,10 +128,41 @@
 @media (max-width:539px) {
   .bundle-stage.bundle-stage--books {height: clamp(238px, 79vw, 325px)}
   .bundle-book {--lift: -5px}
-  .bundle-book--guide {top: 7%;left: 27%}
+  .bundle-book--guide {top: 7%}
   .bundle-book--three {bottom: 10%}
 }
 @media (prefers-reduced-motion: reduce) {
   .bundle-book, .bundle-book__face::after {animation:none}
   .bundle-book__face::after {transform:none;opacity:.20}
+}
+
+/* Same subtle highlight on the original bonus cards, without changing their hover lift. */
+.bonus-art::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  left: 50%;
+  top: calc(50% + 13px);
+  width: min(210px, calc(100% - 56px));
+  aspect-ratio: 2 / 3;
+  border-radius: 4px;
+  transform: translate(-50%, -50%);
+  transition: transform .25s;
+  background: linear-gradient(116deg, transparent 36%, #fffbe700 44%, #fffbe732 50%, #fffbe70d 54%, transparent 62%) 135% 0 / 275% 100%;
+  animation: bonus-cover-glint 9s ease-in-out infinite;
+}
+.bonus-card:nth-child(2) .bonus-art::after { animation-delay: -3s; }
+.bonus-card:nth-child(3) .bonus-art::after { animation-delay: -6s; }
+.bonus-card:hover .bonus-art::after { transform: translate(-50%, calc(-50% - 4px)); }
+@media (min-width:900px) {
+  .bonus-art::after {width: min(190px, calc(100% - 56px));}
+}
+@keyframes bonus-cover-glint {
+  0%, 53% {background-position:135% 0; opacity:0}
+  61% {opacity:.79}
+  78%, 100% {background-position:-45% 0; opacity:0}
+}
+@media (prefers-reduced-motion: reduce) {
+  .bonus-art::after { animation: none; opacity: 0; transition: none; }
 }
